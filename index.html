@@ -24,7 +24,7 @@
         nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #1e293b; }
         .logo { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
         .logo span { color: var(--accent); }
-        .nav-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .nav-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; cursor: pointer; background: none; border: none; }
 
         header { text-align: center; padding: 70px 20px 50px; }
         .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; }
@@ -62,6 +62,8 @@
         label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 0.9rem; }
         select, input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #334155; background: #0b1120; color: var(--text); font-size: 1rem; }
         select:focus, input:focus { outline: none; border-color: var(--accent); }
+        .copy-hint { text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--muted); }
+        .copy-btn { color: var(--accent); cursor: pointer; text-decoration: underline; background: none; border: none; font-size: 0.85rem; }
 
         footer { text-align: center; padding: 40px 0 20px; color: var(--muted); border-top: 1px solid #1e293b; margin-top: 70px; font-size: 0.9rem; }
         @media (max-width: 600px) { h1 { font-size: 2rem; } }
@@ -71,7 +73,7 @@
     <div class="container">
         <nav>
             <a href="#" class="logo">Monaxov<span>.dev</span></a>
-            <a href="https://t.me" target="_blank" class="nav-link">@Monaxovdima →</a>
+            <button onclick="openTelegramChat('')" class="nav-link">@Monaxovdima →</button>
         </nav>
 
         <header>
@@ -79,7 +81,7 @@
             <h1>Разработка сайтов, мини-игр и ботов под ключ</h1>
             <p class="subtitle">Создаю быстрые продающие лендинги, HTML5-игры для ВКонтакте и Яндекс Игр, а также Telegram-ботов для автоматизации бизнеса.</p>
             <div class="btn-group">
-                <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
+                <button onclick="openTelegramChat('Привет, Дмитрий! Хочу обсудить проект.')" class="btn">Написать в Telegram</button>
                 <a href="#order" class="btn btn-outline">Рассчитать проект</a>
             </div>
         </header>
@@ -152,14 +154,14 @@
                         <h3>Игра «Кристаллы» (VK Mini Apps)</h3>
                         <p>Браузерная аркадная игра с подсчётом очков и адаптивным управлением под мобильные экраны.</p>
                     </div>
-                    <a href="https://github.io" target="_blank" class="project-link">Запустить игру →</a>
+                    <a href="https://monaxovd.github.io/crystals-vk/" target="_blank" class="project-link">Запустить игру →</a>
                 </div>
                 <div class="card">
                     <div>
                         <h3>Портфолио разработчика</h3>
                         <p>Быстрый адаптивный сайт-визитка с мгновенной загрузкой и интеграцией заявок в Telegram.</p>
                     </div>
-                    <a href="https://github.io" target="_blank" class="project-link">Открыть сайт →</a>
+                    <a href="https://monaxovdima.github.io/" target="_blank" class="project-link">Открыть сайт →</a>
                 </div>
             </div>
         </section>
@@ -170,6 +172,3 @@
                 <div class="form-group">
                     <label for="service">Что нужно разработать?</label>
                     <select id="service">
-                        <option value="Сайт / Лендинг под ключ">Сайт / Лендинг под ключ</option>
-                        <option value="Браузерная мини-игра (HTML5 / ВК / Яндекс)">Браузерная мини-игра (HTML5 / ВК / Яндекс)</option>
-                        <option value="Telegram-бот / Автоматизация">Telegram-бот / Автоматизация</option>
