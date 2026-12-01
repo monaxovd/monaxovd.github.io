@@ -3,66 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Дмитрий | Разработка сайтов и браузерных игр</title>
+    <title>Дмитрий Монахов | Создание сайтов, игр и Telegram-ботов</title>
     <style>
         :root {
-            --bg: #0f172a;
+            --bg: #0b1120;
             --card: #1e293b;
+            --card-hover: #263349;
             --text: #f8fafc;
             --muted: #94a3b8;
             --accent: #38bdf8;
             --accent-hover: #0284c7;
+            --success: #10b981;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
-        .container { max-width: 900px; margin: 0 auto; }
-        
-        header { text-align: center; padding: 60px 20px; }
-        h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
-        
-        .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: bold; padding: 14px 28px; border-radius: 8px; text-decoration: none; transition: 0.2s; }
+        .container { max-width: 960px; margin: 0 auto; }
+
+        /* Шапка */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #1e293b; }
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+
+        header { text-align: center; padding: 70px 20px 50px; }
+        .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; }
+        h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 18px; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 35px; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-block; background: var(--accent); color: #0b1120; font-weight: 700; padding: 15px 30px; border-radius: 10px; text-decoration: none; transition: 0.2s; border: none; cursor: pointer; font-size: 1rem; }
         .btn:hover { background: var(--accent-hover); color: #fff; transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid #334155; }
+        .btn-outline:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
 
-        section { margin: 50px 0; }
+        /* Секции */
+        section { margin: 60px 0; }
         h2 { font-size: 1.8rem; margin-bottom: 25px; border-left: 4px solid var(--accent); padding-left: 15px; }
-        
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .card { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid #334155; transition: 0.2s; }
-        .card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .card h3 { margin-bottom: 10px; color: var(--accent); }
-        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 15px; }
-        .tag { display: inline-block; background: #0f172a; color: var(--accent); font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; margin-right: 5px; }
-        .card a { color: var(--text); text-decoration: underline; font-size: 0.9rem; }
 
-        footer { text-align: center; padding: 40px 0; color: var(--muted); border-top: 1px solid #334155; margin-top: 60px; font-size: 0.9rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+        .card { background: var(--card); padding: 28px; border-radius: 14px; border: 1px solid #334155; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { border-color: var(--accent); background: var(--card-hover); transform: translateY(-4px); }
+        .card h3 { margin-bottom: 12px; color: var(--text); font-size: 1.25rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+        .price { font-size: 1.1rem; font-weight: 700; color: var(--success); margin-bottom: 12px; }
+        .tag { display: inline-block; background: #0b1120; color: var(--accent); font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; margin-right: 6px; }
+        .card a.project-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .card a.project-link:hover { text-decoration: underline; }
+
+        /* Этапы работы */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .step-box { background: #131c31; padding: 20px; border-radius: 12px; border: 1px solid #1e293b; }
+        .step-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+
+        /* Форма быстрого заказа */
+        .order-box { background: var(--card); padding: 35px; border-radius: 16px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 0.9rem; }
+        select, input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #334155; background: #0b1120; color: var(--text); font-size: 1rem; }
+        select:focus, input:focus { outline: none; border-color: var(--accent); }
+
+        footer { text-align: center; padding: 40px 0 20px; color: var(--muted); border-top: 1px solid #1e293b; margin-top: 70px; font-size: 0.9rem; }
+        @media (max-width: 600px) { h1 { font-size: 2rem; } }
     </style>
 </head>
 <body>
     <div class="container">
+        <nav>
+            <a href="#" class="logo">Monaxov<span>.dev</span></a>
+            <a href="https://t.me" target="_blank" class="nav-link">@Monaxovdima →</a>
+        </nav>
+
         <header>
-            <h1>Создаю сайты и мини-игры под ключ</h1>
-            <p class="subtitle">Быстрая разработка продающих лендингов, веб-сервисов и HTML5-игр для ВКонтакте и Яндекс Игр. Современный дизайн, адаптация под смартфоны и запуск без лишней бюрократии.</p>
-            <a href="https://t.me" target="_blank" class="btn">Обсудить проект в Telegram</a>
+            <div class="badge">Свободен для новых заказов</div>
+            <h1>Разработка сайтов, мини-игр и ботов под ключ</h1>
+            <p class="subtitle">Создаю быстрые продающие лендинги, HTML5-игры для ВКонтакте и Яндекс Игр, а также Telegram-ботов для автоматизации бизнеса.</p>
+            <div class="btn-group">
+                <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
+                <a href="#order" class="btn btn-outline">Рассчитать проект</a>
+            </div>
         </header>
 
         <section>
-            <h2>Чем я могу помочь</h2>
+            <h2>Услуги и стоимость</h2>
             <div class="grid">
                 <div class="card">
-                    <h3>Лендинги и сайты</h3>
-                    <p>Одностраничные сайты для услуг, товаров и экспертов. Быстрая загрузка, удобная структура и кнопки связи.</p>
-                    <span class="tag">От 1–2 дней</span>
+                    <div>
+                        <h3>Сайт-визитка / Лендинг</h3>
+                        <p>Современный одностраничный сайт с адаптацией под смартфоны, высокой скоростью загрузки и кнопками связи.</p>
+                    </div>
+                    <div>
+                        <div class="price">Срок: от 1–2 дней</div>
+                        <span class="tag">HTML5 / CSS3</span>
+                        <span class="tag">Адаптив</span>
+                    </div>
                 </div>
                 <div class="card">
-                    <h3>Браузерные игры</h3>
-                    <p>Казуальные HTML5-игры для Яндекс Игр, ВКонтакте и промо-акций с монетизацией и таблицей рекордов.</p>
-                    <span class="tag">HTML5 / JS</span>
+                    <div>
+                        <h3>Браузерные мини-игры</h3>
+                        <p>Казуальные аркады, кликеры и головоломки для Яндекс Игр, ВКонтакте или рекламных акций бренда.</p>
+                    </div>
+                    <div>
+                        <div class="price">Срок: от 2–4 дней</div>
+                        <span class="tag">JS / Canvas</span>
+                        <span class="tag">VK / Яндекс</span>
+                    </div>
                 </div>
                 <div class="card">
-                    <h3>Автоматизация и боты</h3>
-                    <p>Telegram-боты для приёма заявок, консультаций клиентов и парсинга информации.</p>
-                    <span class="tag">Python / AI</span>
+                    <div>
+                        <h3>Telegram-боты и парсеры</h3>
+                        <p>Боты для приёма заявок, онлайн-консультанты с искусственным интеллектом и автоматический сбор данных.</p>
+                    </div>
+                    <div>
+                        <div class="price">Срок: от 1–3 дней</div>
+                        <span class="tag">Python</span>
+                        <span class="tag">AI / API</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Как строится работа</h2>
+            <div class="steps">
+                <div class="step-box">
+                    <div class="step-num">01</div>
+                    <h3>Обсуждение</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Вы описываете задачу в Telegram простыми словами без сложных ТЗ.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">02</div>
+                    <h3>Прототип</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Собираю рабочую версию и показываю вам живую ссылку в браузере.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">03</div>
+                    <h3>Правки и запуск</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Вносим корректировки, привязываем ваши контакты и запускаем проект.</p>
                 </div>
             </div>
         </section>
@@ -71,21 +148,28 @@
             <h2>Примеры работ</h2>
             <div class="grid">
                 <div class="card">
-                    <h3>Игра «Кристаллы» (VK Mini Apps)</h3>
-                    <p>Одностраничная аркадная игра с адаптивным управлением для мобильных устройств и ПК.</p>
-                    <a href="https://github.io" target="_blank">Открыть проект →</a>
+                    <div>
+                        <h3>Игра «Кристаллы» (VK Mini Apps)</h3>
+                        <p>Браузерная аркадная игра с подсчётом очков и адаптивным управлением под мобильные экраны.</p>
+                    </div>
+                    <a href="https://github.io" target="_blank" class="project-link">Запустить игру →</a>
                 </div>
                 <div class="card">
-                    <h3>Сайт-визитка для бизнеса</h3>
-                    <p>Пример адаптивного лендинга с высокой скоростью загрузки и формой обратной связи.</p>
-                    <a href="#top">Демо скоро будет добавлено</a>
+                    <div>
+                        <h3>Портфолио разработчика</h3>
+                        <p>Быстрый адаптивный сайт-визитка с мгновенной загрузкой и интеграцией заявок в Telegram.</p>
+                    </div>
+                    <a href="https://github.io" target="_blank" class="project-link">Открыть сайт →</a>
                 </div>
             </div>
         </section>
 
-        <footer>
-            <p>© 2026 Разработка сайтов и веб-приложений. Связь: <a href="https://t.me" style="color: var(--accent);">Telegram</a></p>
-        </footer>
-    </div>
-</body>
-</html>
+        <section id="order">
+            <h2>Быстрая заявка в Telegram</h2>
+            <div class="order-box">
+                <div class="form-group">
+                    <label for="service">Что нужно разработать?</label>
+                    <select id="service">
+                        <option value="Сайт / Лендинг под ключ">Сайт / Лендинг под ключ</option>
+                        <option value="Браузерная мини-игра (HTML5 / ВК / Яндекс)">Браузерная мини-игра (HTML5 / ВК / Яндекс)</option>
+                        <option value="Telegram-бот / Автоматизация">Telegram-бот / Автоматизация</option>
